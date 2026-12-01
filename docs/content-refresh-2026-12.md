@@ -13,3 +13,26 @@ The November refresh carried the study to the staff-level agreement of 3 Septemb
 - Added the Board press release as a reference.
 
 Source: International Monetary Fund, "IMF Executive Board Concludes the Second and Third Reviews Under the Extended Fund Facility for El Salvador", Press Release No. 26/316, 1 October 2026. https://www.imf.org/en/news/articles/2026/10/01/pr26316-el-salvador-imf-concludes-2nd-and-3rd-reviews-under-the-eff
+
+## South Asia: NFHS-6 (2023-24)
+
+India's National Family Health Survey, sixth round, was released on 29 May 2026 with fieldwork in 2023-24. It gives new national figures for child nutrition. The Ministry of Health and Family Welfare press release records stunting among children under five falling from 35.5% (NFHS-5, 2019-21) to 29.3% (NFHS-6, 2023-24) and severe wasting from 7.7% to 5.2%.
+
+### south-asia-stunting
+
+- Updated the India stunting rate in the summary figures and key data to 29.3% (2023-24), keeping 35.5% (2019-21) beside it where the trend is discussed.
+- Extended the decline series in the text to the NFHS-6 figure and added the fall in severe wasting.
+- Dated the absolute count of 40.6 million stunted children to 2019-21, since no sourced NFHS-6 absolute was opened.
+- Added the NFHS-6 fact sheets as a further-reading source.
+
+### india-swachh-bharat
+
+- Added the NFHS-6 stunting figure (29.3%, 2023-24) to the health-outcomes paragraph and to the study's data table, as trend context and not as an effect attributed to the mission.
+- Added the NFHS-6 fact sheets as a further-reading source.
+
+Source: Ministry of Health and Family Welfare, Government of India, press release on the release of the National Family Health Survey (NFHS-6), Press Information Bureau, 29 May 2026 (Release ID 2266600); and *National Family Health Survey (NFHS-6), 2023-24: Fact Sheets*, International Institute for Population Sciences. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266600
+
+### Not changed in this pass
+
+- india-kerala-model. The study's figures are Kerala-specific (infant mortality, total fertility rate, life expectancy, literacy). The NFHS-6 national release does not carry Kerala's state figures, and the state fact-sheet rows that were returned came without their state headings, so none could be attributed to Kerala with confidence. This study needs the Kerala state fact sheet opened directly and is left for a later pass.
+- Open-defecation and sanitation figures in south-asia-stunting and india-swachh-bharat. A clean NFHS-6 India figure for improved sanitation or open defecation was not obtained; the sources opened carried NFHS-5 figures (69% of households using an improved facility, 19% with none). These figures are unchanged.
