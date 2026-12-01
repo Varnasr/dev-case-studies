@@ -1100,7 +1100,10 @@
 
             ${nRefs > 0 ? `
             <section class="citations-section" id="references" aria-labelledby="references-title">
-              <h2 class="block-label" id="references-title">${refTitle}</h2>
+              <div class="citations-head">
+                <h2 class="block-label" id="references-title">${refTitle}</h2>
+                ${refList.length > 1 ? `<button type="button" class="cite-all-btn" id="copy-all-refs" aria-label="Copy all ${refList.length} references">${icon('copy')}<span>Copy all</span></button>` : ''}
+              </div>
               <ol class="citation-list">
               ${refList.map((c, i) => `<li class="citation-item"><span class="citation-text">${renderCitationText(c.text)}</span><button type="button" class="cite-btn" data-citation="${escapeHtml(c.text)}" aria-label="Copy citation ${i+1}" title="Copy citation">${icon('copy')}</button></li>`).join('')}
               </ol>
@@ -1301,6 +1304,18 @@
         if (text) navigator.clipboard.writeText(text).then(() => showToast('Citation copied'));
       });
     });
+
+    const allBtn = document.getElementById('copy-all-refs');
+    if (allBtn) {
+      allBtn.addEventListener('click', () => {
+        const texts = Array.from(document.querySelectorAll('.citations-section [data-citation]'))
+          .map((b) => b.dataset.citation).filter(Boolean);
+        if (!texts.length) return;
+        navigator.clipboard.writeText(texts.join('\n'))
+          .then(() => showToast(`${texts.length} references copied`))
+          .catch(() => showToast('Could not copy'));
+      });
+    }
   }
 
   // ── TOC Highlight ──────────────────────────────────────────────────

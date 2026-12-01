@@ -845,6 +845,16 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
   background: none; border: 1px solid transparent; color: var(--ink-2); font-size: 0.9375rem;
 }
 .cite-btn:hover { color: var(--ink); border-color: var(--hair-strong); }
+.citations-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.citations-head .block-label { margin-bottom: 0; }
+.cite-all-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 1px solid var(--hair-strong); color: var(--ink-2);
+  font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 5px 10px; cursor: pointer; line-height: 1;
+}
+.cite-all-btn:hover { color: var(--ink); border-color: var(--ink); }
+.cite-all-btn svg { width: 14px; height: 14px; }
 
 .litmap-subtitle { font-size: 0.875rem; color: var(--ink-2); margin-bottom: 8px; }
 .litmap-canvas { border: 1px solid var(--hair); padding: 8px; }

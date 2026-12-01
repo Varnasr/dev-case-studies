@@ -305,6 +305,29 @@ function checkPageHeads() {
   if (!/canon\.href = studyUrl/.test(app)) errors.push('js/app.js: no longer sets the per-study canonical');
 }
 
+// The README states the library's size in prose ("208 ... case studies",
+// "117 countries"). Those are live counts that drift as studies are added, so
+// this holds each stated figure to the number the build computes, the way
+// checkPageHeads holds the canonical tags. A figure tied to a date (the
+// reference count "in November 2026") is a point-in-time record, not a live
+// count, so it is deliberately not matched here.
+function checkReadme(totals) {
+  let readme;
+  try { readme = readFileSync(join(ROOT, 'README.md'), 'utf8'); } catch { return; }
+  const pins = [
+    { label: 'case studies', live: totals.studies, re: /([\d,]+)\s+(?:real development )?case stud(?:y|ies)\b/gi },
+    { label: 'countries', live: totals.countries, re: /([\d,]+)\s+countries\b/gi },
+  ];
+  for (const { label, live, re } of pins) {
+    for (const m of readme.matchAll(re)) {
+      const stated = parseInt(m[1].replace(/,/g, ''), 10);
+      if (stated !== live) {
+        errors.push(`README.md: states ${stated} ${label}, but the data has ${live} — update the README or rebuild`);
+      }
+    }
+  }
+}
+
 // ── Write / check ──────────────────────────────────────────────────────────
 
 function emit(relPath, content) {
@@ -327,11 +350,13 @@ function main() {
   const studies = loadStudies();
   const master = buildMasterList(studies);
 
+  const stats = buildStats(master);
   emit('data/master-list.json', master);
   emit('data/search-index.json', buildSearchIndex(studies));
-  emit('data/stats.json', buildStats(master));
+  emit('data/stats.json', stats);
   emit('sitemap.xml', buildSitemap(master));
   checkPageHeads();
+  checkReadme(stats.totals);
 
   if (warnings.length) {
     console.warn(`\n${warnings.length} warning(s):`);

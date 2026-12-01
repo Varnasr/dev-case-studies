@@ -27,7 +27,7 @@ The library sets evidence beside theory, so that practitioners, students and res
 | **208 case studies** | Spanning 117 countries across the Global South and beyond, with about 1,000 cited references (998 in November 2026). |
 | **Search & filter** | Full-text search plus faceted filters by topic, region and decade, plus an experimental research-question matcher. |
 | **Insights dashboard** | Live statistics on how the collection is distributed across topics, regions, and decades. Click a bar to filter. |
-| **Evidence tiers** | Every study is auto-tagged *strong / moderate / emerging* based on reference count and causal-identification methods. |
+| **Evidence tiers** | Every study is auto-tagged *strong / moderate / emerging* by the kind of evidence it cites, read from its text: whether it draws on experimental or quasi-experimental work and on a systematic review or meta-analysis. |
 | **Saved studies** | Bookmark cases to a personal reading list stored in your browser. No account is required. |
 | **Reading experience** | Reading-time estimates, a scroll progress bar, share links, and per-study Cornell notes you can export as Markdown. |
 | **Related studies map** | A small literature map surfaces cases connected by shared topic or region. |
@@ -43,7 +43,7 @@ The library sets evidence beside theory, so that practitioners, students and res
 | Frontend | Vanilla HTML / CSS / JavaScript | No-framework, no-runtime-dependency search and browse |
 | Data | Per-study JSON (source of truth) | Case study content and metadata |
 | Build | Zero-dependency Node (ESM) pipeline | Validates data and generates the card index, search index, stats, and sitemap |
-| CI | GitHub Actions | Validates the schema, fails on data drift, and checks links |
+| CI | GitHub Actions | Validates the schema and fails on data drift on every push and pull request; a separate scheduled workflow checks links |
 | Hosting | GitHub Pages | Static site deployment |
 
 ---
