@@ -53,6 +53,26 @@ The R$600 minimum benefit is unchanged in the study; a higher minimum reported b
 
 Source: Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS), "Em novembro, Bolsa Família chega a mais de 19,07 milhões de famílias", 16 November 2026. https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/em-novembro-bolsa-familia-chega-a-19-07-milhoes-de-familias
 
-### Not yet reached
+### Other programmes
 
-The other live cash-transfer programmes the November refresh listed are not yet updated: indonesia-pkh, philippines-4ps, ghana-leap, nigeria-cct, tanzania-tasaf, zambia-sct, peru-juntos, colombia-familias, ecuador-bdh, jamaica-path, paraguay-tekopore, turkey-cct-education and morocco-indh. Each needs its own current programme or World Bank figures opened and read.
+Each of the following was given a current, dated figure in its key data and a supporting citation. The existing historical figures were kept with their years, so nothing was contradicted. The sources named below were opened and read.
+
+- ghana-leap: coverage expanded from 350,000 households (2024) to 450,000 (2026), with higher grants. Source: GBC Ghana Online, 2026.
+- philippines-4ps: about 4.16 million active households in 2024 against a 4.4 million budgeted target, with a 2024 budget of PHP 106.34 billion. Source: Congressional Policy and Budget Research Department Policy Brief PB2024-03.
+- nigeria-cct: the government reported 8.1 million households paid under the revamped programme by October 2025, about 71 million people, with a monthly transfer of N25,000. Source: Dataphyte, October 2025.
+- tanzania-tasaf: the second phase of the Productive Social Safety Net had benefited about 1.37 million households, around 5.2 million individuals. Source: World Bank Implementation Status and Results Report, 2025.
+- zambia-sct: the Social Cash Transfer Programme grew from 1.3 million to about 1.5 million households in 2025 (reported in Zambian media, labelled as such).
+- peru-juntos: about 762,809 affiliated households in 2025, transfer S/200. Source: Programa Juntos, MIDIS, 2025.
+- colombia-familias: from 2024 Familias en Acción was folded into Renta Ciudadana. Source: Prosperidad Social, 2024.
+- ecuador-bdh: base monthly transfer updated to about US$55 (2025). Source: MIES, 2025.
+- jamaica-path: cash-grant allocation raised from J$9.3 billion (2024/2025) to J$9.779 billion, about 350,000 beneficiaries. Source: Jamaica Information Service, 2025.
+- paraguay-tekopore: now Tekoporã Mbarete, reaching about 200,000 families at the end of 2024. Source: El Trueno, December 2024.
+- turkey-cct-education: the refugee Conditional Cash Transfer for Education reached 456,132 students by mid-2024, recorded as a distinct figure from the national programme's peak. Source: ECRE Asylum Information Database, 2024.
+- morocco-indh: added a 2026 peer-reviewed evaluation of Phase III's impact on multidimensional poverty, which also confirms the Phase III budget of about 18 billion dirhams. Source: Laababid (2026), Sustainability.
+
+### Not updated
+
+- indonesia-pkh. The most recent authoritative national figure found was still the 2020 one already in the study (10 million households). No clean newer national coverage figure was opened, so the study is unchanged.
+- india-kerala-model. Its figures are Kerala-specific. The NFHS-6 state fact-sheet rows returned in searches came without their state headings, so none could be attributed to Kerala with confidence, and the study is unchanged.
+
+The figures labelled as reported in national media (Zambia) rest on consistent reporting of government statements rather than a primary programme document, in the same way the November refresh used some secondary sources. They are dated and attributed.
