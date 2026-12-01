@@ -43,7 +43,7 @@ The library sets evidence beside theory, so that practitioners, students and res
 | Frontend | Vanilla HTML / CSS / JavaScript | No-framework, no-runtime-dependency search and browse |
 | Data | Per-study JSON (source of truth) | Case study content and metadata |
 | Build | Zero-dependency Node (ESM) pipeline | Validates data and generates the card index, search index, stats, and sitemap |
-| CI | GitHub Actions | Validates the schema, fails on data drift, and checks links |
+| CI | GitHub Actions | Validates the schema and fails on data drift on every push and pull request; a separate scheduled workflow checks links |
 | Hosting | GitHub Pages | Static site deployment |
 
 ---
