@@ -36,3 +36,23 @@ Source: Ministry of Health and Family Welfare, Government of India, press releas
 
 - india-kerala-model. The study's figures are Kerala-specific (infant mortality, total fertility rate, life expectancy, literacy). The NFHS-6 national release does not carry Kerala's state figures, and the state fact-sheet rows that were returned came without their state headings, so none could be attributed to Kerala with confidence. This study needs the Kerala state fact sheet opened directly and is left for a later pass.
 - Open-defecation and sanitation figures in south-asia-stunting and india-swachh-bharat. A clean NFHS-6 India figure for improved sanitation or open defecation was not obtained; the sources opened carried NFHS-5 figures (69% of households using an improved facility, 19% with none). These figures are unchanged.
+
+## Cash transfers
+
+The November refresh listed several live cash-transfer programmes whose coverage or budget figures were dated. This pass begins with the largest.
+
+### brazil-bolsa-familia
+
+The study carried the programme to its 2023 relaunch with a minimum benefit of R$600. The Ministry of Social Development publishes monthly figures.
+
+- Added to the results section and the key data: by November 2026 the revived programme reached 19.07 million families, about 49 million people, with an average benefit of R$783.63 per family and a monthly federal investment of R$14.88 billion.
+- Labelled the original programme's 14 million peak as the original figure, since the revived programme now reaches more families.
+- Added the Ministry's November 2026 release as a reference.
+
+The R$600 minimum benefit is unchanged in the study; a higher minimum reported by some outlets for 2026 was not used, because the one government-linked source that mentioned it said the adjustment still had to be confirmed.
+
+Source: Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS), "Em novembro, Bolsa Família chega a mais de 19,07 milhões de famílias", 16 November 2026. https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/em-novembro-bolsa-familia-chega-a-19-07-milhoes-de-familias
+
+### Not yet reached
+
+The other live cash-transfer programmes the November refresh listed are not yet updated: indonesia-pkh, philippines-4ps, ghana-leap, nigeria-cct, tanzania-tasaf, zambia-sct, peru-juntos, colombia-familias, ecuador-bdh, jamaica-path, paraguay-tekopore, turkey-cct-education and morocco-indh. Each needs its own current programme or World Bank figures opened and read.
