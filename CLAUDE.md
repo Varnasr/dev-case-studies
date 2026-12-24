@@ -64,6 +64,16 @@ moved `india-swachh-bharat` from emerging to moderate, because it now cites a
 quasi-experimental district panel study (Chakrabarti et al. 2024). The record of
 that refresh is `docs/content-refresh-2026-11.md`.
 
+A second refresh in December 2026 updated 16 studies: the IMF Executive Board
+completion for `el-salvador-bitcoin`, NFHS-6 nutrition figures for two South Asia
+studies, November 2026 figures for `brazil-bolsa-familia`, and current coverage,
+budget or status figures for twelve more cash-transfer programmes. It raised the
+reference total to 1,014 and is recorded in `docs/content-refresh-2026-12.md`.
+The study page gained a "Copy all" control that copies a study's whole reference
+list. `india-kerala-model` and `indonesia-pkh` were left unchanged, because no
+reliably attributable Kerala state figure or newer Indonesia national figure was
+opened; the December record says so.
+
 The signals are keyword matches over the study's text, so the tier says what
 kind of evidence a study draws on, not how good it is, and `about.html` says so
 in those words. "Emerging" does not mean the programme was never evaluated; it

@@ -359,7 +359,7 @@ M-Pesa and the mobile money revolution (Kenya). Evidence tier after the refresh:
 
 Sources added to the study's citation section (full citations):
 
-- Central Bank of Kenya (2026). "Mobile Payments." National Payments System statistics, monthly series to September 2026. https://www.centralbank.go.ke/national-payments-system/mobile-payments/ (accessed 21 November 2026).
+- Central Bank of Kenya (2026). "Mobile Payments." National Payments System statistics, monthly series to September 2026. https://centralbank.go.ke/statistics/mobile-payments/ (accessed 21 November 2026; the Central Bank of Kenya moved this page from /national-payments-system/ to /statistics/ in 2026).
 
 ### ukraine-post-maidan
 
