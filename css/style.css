@@ -796,11 +796,12 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 .citations-section,
 .further-reading-section,
 .litmap-section,
+.cite-section,
 .cornell-notes {
   border-top: 2px solid var(--ink); padding-top: 12px;
 }
 .evidence-card, .framework-card { margin-bottom: 36px; }
-.citations-section, .further-reading-section, .litmap-section, .cornell-notes { margin-top: 48px; }
+.citations-section, .further-reading-section, .litmap-section, .cite-section, .cornell-notes { margin-top: 48px; }
 .block-label { margin-bottom: 12px; }
 
 .evidence-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 0.875rem; color: var(--ink-2); }
@@ -855,6 +856,16 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 }
 .cite-all-btn:hover { color: var(--ink); border-color: var(--ink); }
 .cite-all-btn svg { width: 14px; height: 14px; }
+.cite-style-toggle { display: inline-flex; flex: none; }
+.cite-style-btn {
+  background: none; border: 1px solid var(--hair-strong); color: var(--ink-2);
+  font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 4px 11px; cursor: pointer; line-height: 1.4;
+}
+.cite-style-btn + .cite-style-btn { border-left: none; }
+.cite-style-btn:hover:not(.is-active) { color: var(--ink); border-color: var(--ink); }
+.cite-style-btn.is-active { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+.cite-text { font-size: 0.9375rem; line-height: 1.6; color: var(--ink); margin: 12px 0; overflow-wrap: anywhere; }
 
 .litmap-subtitle { font-size: 0.875rem; color: var(--ink-2); margin-bottom: 8px; }
 .litmap-canvas { border: 1px solid var(--hair); padding: 8px; }
