@@ -1045,6 +1045,14 @@
       const extraReading = citations.length > 0 ? furtherReading : [];
       const nRefs = refList.length;
 
+      // A citation for this page, built from the study's own metadata so it is
+      // accurate by construction. The library is cited as the authored dataset
+      // (see README); the access date is today.
+      const citeUrl = `https://varnasr.github.io/dev-case-studies/study.html?slug=${encodeURIComponent(study.slug)}`;
+      const citeAccessed = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      const citeApa = `Sri Raman, V. (2025). ${study.title}. Dev Case Studies. Retrieved ${citeAccessed}, from ${citeUrl}`;
+      const citeChicago = `Sri Raman, Varna. "${study.title}." Dev Case Studies. Accessed ${citeAccessed}. ${citeUrl}.`;
+
       let pageHtml = `<article class="study"><div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="./index.html">Library</a><span class="sep" aria-hidden="true">/</span>
@@ -1117,6 +1125,18 @@
               </ol>
             </section>` : ''}
 
+            <section class="cite-section" aria-labelledby="cite-title" data-apa="${escapeHtml(citeApa)}" data-chicago="${escapeHtml(citeChicago)}">
+              <div class="citations-head">
+                <h2 class="block-label" id="cite-title">Cite this study</h2>
+                <div class="cite-style-toggle" role="group" aria-label="Citation style">
+                  <button type="button" class="cite-style-btn is-active" data-cite-style="apa" aria-pressed="true">APA</button>
+                  <button type="button" class="cite-style-btn" data-cite-style="chicago" aria-pressed="false">Chicago</button>
+                </div>
+              </div>
+              <p class="cite-text" id="cite-text">${escapeHtml(citeApa)}</p>
+              <button type="button" class="cite-all-btn" id="copy-cite" aria-label="Copy citation">${icon('copy')}<span>Copy citation</span></button>
+            </section>
+
             ${related.length > 0 ? `
             <section class="litmap-section" aria-labelledby="related-title">
               <h2 class="block-label" id="related-title">Related studies</h2>
@@ -1186,6 +1206,7 @@
       mainEl.innerHTML = pageHtml;
       initCornellNotes(study.slug, study.title);
       initCitationCopy();
+      initCite();
       if (related.length > 0) initLitMap(study, related, masterList);
       initTOCHighlight();
       initReadingProgress();
@@ -1313,6 +1334,35 @@
         if (!texts.length) return;
         navigator.clipboard.writeText(texts.join('\n'))
           .then(() => showToast(`${texts.length} references copied`))
+          .catch(() => showToast('Could not copy'));
+      });
+    }
+  }
+
+  // ── Cite this study ────────────────────────────────────────────────
+
+  function initCite() {
+    const sec = document.querySelector('.cite-section');
+    if (!sec) return;
+    const out = sec.querySelector('#cite-text');
+    const styles = { apa: sec.dataset.apa, chicago: sec.dataset.chicago };
+    sec.querySelectorAll('.cite-style-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const style = btn.dataset.citeStyle;
+        sec.querySelectorAll('.cite-style-btn').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        if (out && styles[style]) out.textContent = styles[style];
+      });
+    });
+    const copyBtn = sec.querySelector('#copy-cite');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const text = out ? out.textContent : '';
+        if (text) navigator.clipboard.writeText(text)
+          .then(() => showToast('Citation copied'))
           .catch(() => showToast('Could not copy'));
       });
     }

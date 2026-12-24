@@ -70,9 +70,15 @@ studies, November 2026 figures for `brazil-bolsa-familia`, and current coverage,
 budget or status figures for twelve more cash-transfer programmes. It raised the
 reference total to 1,014 and is recorded in `docs/content-refresh-2026-12.md`.
 The study page gained a "Copy all" control that copies a study's whole reference
-list. `india-kerala-model` and `indonesia-pkh` were left unchanged, because no
-reliably attributable Kerala state figure or newer Indonesia national figure was
-opened; the December record says so.
+list, and a "Cite this study" control that builds an APA or Chicago citation from
+the study's own metadata. `india-kerala-model` and `indonesia-pkh` were then
+updated on 24 December 2026: Kerala with the NFHS-6 indicators it does report
+(institutional births 99.7%, household health insurance 57.1%), since NFHS-6 does
+not report infant mortality, so the study's infant mortality, life expectancy,
+literacy and fertility figures still rest on the Sample Registration System and
+the census; Indonesia with the Ministry of Social Affairs figure that PKH again
+reached 10 million families in 2024. The reference total is 1,016, and the
+December record carries the detail.
 
 The signals are keyword matches over the study's text, so the tier says what
 kind of evidence a study draws on, not how good it is, and `about.html` says so
