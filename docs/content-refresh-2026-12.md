@@ -34,7 +34,7 @@ Source: Ministry of Health and Family Welfare, Government of India, press releas
 
 ### Not changed in this pass
 
-- india-kerala-model. The study's figures are Kerala-specific (infant mortality, total fertility rate, life expectancy, literacy). The NFHS-6 national release does not carry Kerala's state figures, and the state fact-sheet rows that were returned came without their state headings, so none could be attributed to Kerala with confidence. This study needs the Kerala state fact sheet opened directly and is left for a later pass.
+- india-kerala-model. The study's figures are Kerala-specific (infant mortality, total fertility rate, life expectancy, literacy). The NFHS-6 national release does not carry Kerala's state figures, and the state fact-sheet rows that were returned came without their state headings, so none could be attributed to Kerala with confidence. This study needs the Kerala state fact sheet opened directly and is left for a later pass. (Addressed in the 24 December follow-up below.)
 - Open-defecation and sanitation figures in south-asia-stunting and india-swachh-bharat. A clean NFHS-6 India figure for improved sanitation or open defecation was not obtained; the sources opened carried NFHS-5 figures (69% of households using an improved facility, 19% with none). These figures are unchanged.
 
 ## Cash transfers
@@ -72,7 +72,23 @@ Each of the following was given a current, dated figure in its key data and a su
 
 ### Not updated
 
-- indonesia-pkh. The most recent authoritative national figure found was still the 2020 one already in the study (10 million households). No clean newer national coverage figure was opened, so the study is unchanged.
-- india-kerala-model. Its figures are Kerala-specific. The NFHS-6 state fact-sheet rows returned in searches came without their state headings, so none could be attributed to Kerala with confidence, and the study is unchanged.
+- indonesia-pkh. The most recent authoritative national figure found was still the 2020 one already in the study (10 million households). No clean newer national coverage figure was opened, so the study is unchanged. (Resolved in the 24 December follow-up below.)
+- india-kerala-model. Its figures are Kerala-specific. The NFHS-6 state fact-sheet rows returned in searches came without their state headings, so none could be attributed to Kerala with confidence, and the study is unchanged. (Resolved in the 24 December follow-up below.)
+
+## Follow-up, 24 December 2026
+
+The two studies left open above were revisited, and the daily link check was repaired.
+
+### india-kerala-model
+
+NFHS-6 (2023-24) does not report infant mortality, and Kerala's total fertility rate could not be isolated from the unlabelled fact-sheet rows, so the study's infant mortality, life expectancy, literacy and total fertility figures stand on the Sample Registration System and the census, as before. NFHS-6 does carry Kerala-attributed maternal-health and health-financing indicators, which were added: institutional births 99.7% (against 90.6% for India) and household health-insurance coverage 57.1%. These went into the results section, the key-data table and a new further-reading entry.
+
+Source: International Institute for Population Sciences, *National Family Health Survey (NFHS-6), 2023-24: Fact Sheets*, Kerala; cross-checked against the state-wise table reproduced from the fact sheets, which lists Kerala's institutional births at 99.7%.
+
+### indonesia-pkh
+
+There is a newer national figure after all: the Ministry of Social Affairs reported that in 2024 PKH again reached its target of 10 million beneficiary families (KPM), with a budget of about Rp 28.71 trillion. The 16.5 million figure some outlets cite is PKH together with the separate Sembako food programme (10 million for PKH plus 18.25 million for Sembako), not PKH alone. The study now records the 2024 figure in its key data, results and references; the 2020 figures are kept beside it.
+
+Source: Ministry of Social Affairs (Kementerian Sosial), reported by Kompas, 31 December 2024.
 
 The figures labelled as reported in national media (Zambia) rest on consistent reporting of government statements rather than a primary programme document, in the same way the November refresh used some secondary sources. They are dated and attributed.
