@@ -207,8 +207,8 @@ any page.
   `/study.html?slug=<slug>`, rendered client side from
   `data/studies/<slug>.json`. A script comparing sitemap paths against files on
   disk will report all 204 as missing pages; compare slugs.
-- **The site is served at the root of casestudies.impactmojo.in** (the `CNAME` file), so
-  layout, for the same reason.
+- **The site is served at the root of casestudies.impactmojo.in** (the `CNAME` file),
+  so sitemap paths carry no repository prefix.
 - **Counts stated in prose**: `README.md` says 208 case studies, which is
   correct today. Nothing checks it.
 
