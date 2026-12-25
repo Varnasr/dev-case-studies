@@ -45,15 +45,10 @@
   --font-sans:  'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-hand:  'Caveat', cursive;
 
-  --header-h: 56px;
-  --gutter: 20px;
-  --page: 1360px;
+  --header-h: 60px;
+  --gutter: var(--im-edge, clamp(16px, 3vw, 48px));
+  --page: none;
 
-  /* The reading-font button (js/dyslexia-font.js) reads these. */
-  --dys-min-size: 40px;
-  --dys-radius: 0;
-  --dys-idle-border: var(--hair-strong);
-  --dys-font: var(--font-sans);
 }
 
 [data-theme="dark"] {
@@ -147,7 +142,7 @@ strong { font-weight: 700; }
 .si svg[fill="currentColor"] { fill: currentColor; }
 
 .container {
-  width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter);
+  width: 100%; padding: 0 var(--gutter);
 }
 
 /* A small uppercase label, used wherever a part of a page is named. */
@@ -170,136 +165,6 @@ strong { font-weight: 700; }
 
 /* ---------- Header ---------- */
 
-.site-header {
-  position: sticky; top: 0; z-index: 100;
-  background: var(--paper);
-  border-bottom: 2px solid var(--ink);
-}
-.header-inner {
-  max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter);
-  height: var(--header-h);
-  display: flex; align-items: center; gap: 12px;
-}
-.site-logo {
-  display: inline-flex; align-items: center; gap: 10px;
-  color: var(--ink); text-decoration: none;
-  white-space: nowrap; min-width: 0; flex: 0 1 auto;
-}
-.site-logo-mark {
-  width: 36px; height: 36px; flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--fill); color: var(--on-fill);
-}
-.site-logo-mark svg {
-  width: 20px; height: 20px;
-  fill: none; stroke: currentColor; stroke-width: 1.6;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-.site-logo-text {
-  display: flex; flex-direction: column; justify-content: center;
-  line-height: 1.12; min-width: 0; overflow: hidden;
-}
-.site-logo-title {
-  font-family: var(--font-serif); font-weight: 700; font-size: 1.0625rem;
-  letter-spacing: -0.01em; color: var(--ink);
-  overflow: hidden; text-overflow: ellipsis;
-}
-.site-logo-sub {
-  font-family: var(--font-sans); font-weight: 500; font-size: 0.6875rem;
-  letter-spacing: 0.01em; color: var(--ink-3);
-  overflow: hidden; text-overflow: ellipsis;
-}
-.site-nav {
-  display: flex; align-items: stretch; gap: 0;
-  margin-left: auto; height: 100%; flex: none;
-}
-.eco-nav { display: flex; align-items: stretch; margin-left: 12px; padding-left: 12px; position: relative; }
-.eco-nav::before {
-  content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--hair-strong);
-}
-.nav-link {
-  display: inline-flex; align-items: center;
-  padding: 0 10px;
-  font-size: 0.875rem; font-weight: 600;
-  color: var(--ink-2); text-decoration: none; white-space: nowrap;
-  border-bottom: 3px solid transparent; border-top: 3px solid transparent;
-}
-.nav-link:hover { color: var(--ink); border-bottom-color: var(--hair-strong); }
-.nav-link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
-.eco-link { font-weight: 500; }
-
-.header-tools { display: flex; align-items: center; gap: 8px; flex: none; }
-
-/* One button, three states. The icon shown is the current mode. */
-.theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-width: 40px; height: 40px; padding: 0 10px;
-  background: transparent; color: var(--ink);
-  border: 1px solid var(--hair-strong); border-radius: 0;
-  font-size: 0.8125rem; font-weight: 700; line-height: 1;
-}
-.theme-toggle:hover { border-color: var(--ink); }
-.theme-icon {
-  width: 18px; height: 18px; flex: none; display: none;
-  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-}
-/* Before the script runs the state comes from <html data-theme-mode>, which
-   the inline script in <head> sets, so the right icon is there at first paint. */
-html[data-theme-mode="system"] .theme-icon-system,
-html[data-theme-mode="light"]  .theme-icon-light,
-html[data-theme-mode="dark"]   .theme-icon-dark,
-html:not([data-theme-mode])    .theme-icon-system { display: block; }
-.theme-toggle-label > span { display: none; }
-html[data-theme-mode="system"] .tl-system,
-html[data-theme-mode="light"]  .tl-light,
-html[data-theme-mode="dark"]   .tl-dark,
-html:not([data-theme-mode])    .tl-system { display: inline; }
-
-#dys-font-btn { height: 40px; font-size: 0.8125rem !important; }
-#dys-font-btn:hover { border-color: var(--ink); }
-
-/* ImpactMojo link, same square control as the theme toggle. */
-.header-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; flex: none;
-  background: transparent; color: var(--ink);
-  border: 1px solid var(--hair-strong); border-radius: 0;
-}
-.header-btn:hover { border-color: var(--ink); }
-.header-btn svg {
-  width: 18px; height: 18px;
-  fill: none; stroke: currentColor; stroke-width: 1.75;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-
-@media (max-width: 899px) {
-  .eco-nav { display: none; }
-}
-@media (max-width: 599px) {
-  :root { --gutter: 16px; --header-h: 52px; }
-  .header-inner { gap: 6px; }
-  .site-logo { gap: 8px; }
-  .site-logo-mark { width: 30px; height: 30px; }
-  .site-logo-mark svg { width: 17px; height: 17px; }
-  .site-logo-title { font-size: 1rem; }
-  .site-logo-sub { display: none; }
-  .header-btn { display: none; }
-  .nav-link { padding: 0 7px; font-size: 0.8125rem; }
-  .theme-toggle { width: 40px; padding: 0; }
-  .theme-toggle-label { display: none; }
-  .header-tools { gap: 6px; }
-  #dys-font-btn { padding: 0 !important; width: 40px; }
-  /* The wordmark already goes to the library. */
-  .nav-library { display: none; }
-  .about-page .nav-library { display: inline-flex; }
-  .about-page .nav-about { display: none; }
-}
-@media (max-width: 359px) {
-  :root { --gutter: 12px; }
-  .site-logo-title { font-size: 0.9375rem; }
-  .site-logo-mark { width: 28px; height: 28px; }
-}
-
 /* ---------- Index: masthead ---------- */
 
 .masthead { border-bottom: 2px solid var(--ink); }
@@ -313,7 +178,7 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
   line-height: 1.08; letter-spacing: -0.02em; font-weight: 700;
 }
 .masthead-lede {
-  margin-top: 10px; max-width: 44em;
+  margin-top: 10px; max-width: 72rem;
   font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.5; color: var(--ink-2);
 }
 .masthead-figures { display: flex; align-self: stretch; }
@@ -595,7 +460,7 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 .spotlight-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 .spotlight-title a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .spotlight-summary {
-  margin-top: 10px; max-width: 64ch;
+  margin-top: 10px; max-width: 72rem;
   font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2);
 }
 .featured-spotlight .card-footer-meta { margin-top: 12px; }
@@ -821,11 +686,11 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 .study-topic-tag:hover { text-decoration: underline; }
 .study-actions { display: flex; gap: 8px; }
 .study-title {
-  margin-top: 16px; max-width: 18em;
+  margin-top: 16px; max-width: 72rem;
   font-size: clamp(2rem, 1.1rem + 3.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.022em;
 }
 .study-dek {
-  margin-top: 18px; max-width: 38em;
+  margin-top: 18px; max-width: 72rem;
   font-family: var(--font-serif); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); line-height: 1.5; color: var(--ink-2);
 }
 .study-facts {
@@ -1019,7 +884,7 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
   .study-sidebar { order: -1; position: static; max-height: none; overflow: visible; width: 100%; margin-bottom: 32px; }
   .sidebar-toc { display: none; }
   .key-data-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 24px; }
-  .study-content { width: 100%; max-width: 44rem; }
+  .study-content { width: 100%; max-width: none; }
 }
 @media (max-width: 699px) {
   .study { padding-bottom: 48px; }
@@ -1075,11 +940,11 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 
 /* ---------- About ---------- */
 
-.about-container { max-width: 1180px; padding-bottom: 72px; }
+.about-container { padding-bottom: 72px; }
 .about-hero { padding: 44px 0 0; }
 .about-eyebrow { display: block; color: var(--ink-2); }
-.about-title { margin-top: 12px; max-width: 16em; font-size: clamp(2rem, 1.1rem + 3.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.022em; }
-.about-lede { margin-top: 18px; max-width: 38em; font-family: var(--font-serif); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); line-height: 1.5; color: var(--ink-2); }
+.about-title { margin-top: 12px; max-width: 72rem; font-size: clamp(2rem, 1.1rem + 3.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.022em; }
+.about-lede { margin-top: 18px; max-width: 72rem; font-family: var(--font-serif); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); line-height: 1.5; color: var(--ink-2); }
 .about-lede strong { color: var(--ink); }
 .about-stat-row { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hair-strong); }
 .about-stat { padding: 16px 16px 16px 0; display: flex; flex-direction: column; gap: 6px; }
@@ -1124,10 +989,6 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 
 /* ---------- Footer (shared shell from impactmojo-kit.css, set flat) ---------- */
 
-.imx-footer { border-top: 2px solid var(--ink); border-image: none; padding: 32px 0; }
-.imx-footer-inner { max-width: var(--page); padding: 0 var(--gutter); }
-.imx-footer-tagline { color: rgba(255, 255, 255, 0.74); }
-.imx-footer .imx-brand-mark { border-radius: 0; box-shadow: none; }
 
 /* ---------- Motion and print ---------- */
 
@@ -1137,7 +998,7 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 
 @media print {
   .site-header, .filter-sidebar, .results-bar, .search-row, .welcome-banner, .featured-spotlight, .scroll-top, .toast,
-  .study-actions, .cornell-notes, .litmap-canvas, .study-nav, .back-to-library, .imx-footer, .reading-progress { display: none !important; }
+  .study-actions, .cornell-notes, .litmap-canvas, .study-nav, .back-to-library, .reading-progress { display: none !important; }
   body { background: #fff; color: #000; }
   .study-layout, .index-layout { display: block; }
   .study-sidebar { position: static; max-height: none; }
