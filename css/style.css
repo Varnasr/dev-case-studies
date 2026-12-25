@@ -181,16 +181,33 @@ strong { font-weight: 700; }
   display: flex; align-items: center; gap: 12px;
 }
 .site-logo {
-  display: inline-flex; align-items: center; gap: 9px;
+  display: inline-flex; align-items: center; gap: 10px;
   color: var(--ink); text-decoration: none;
-  font-family: var(--font-serif); font-weight: 700; font-size: 1.125rem;
-  letter-spacing: -0.01em; white-space: nowrap;
-  min-width: 0; flex: 0 1 auto;
+  white-space: nowrap; min-width: 0; flex: 0 1 auto;
 }
-.site-logo-text { overflow: hidden; text-overflow: ellipsis; }
 .site-logo-mark {
-  width: 12px; height: 20px; flex: none;
-  border: 2px solid var(--ink); border-left-width: 5px;
+  width: 36px; height: 36px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); color: var(--on-fill);
+}
+.site-logo-mark svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.site-logo-text {
+  display: flex; flex-direction: column; justify-content: center;
+  line-height: 1.12; min-width: 0; overflow: hidden;
+}
+.site-logo-title {
+  font-family: var(--font-serif); font-weight: 700; font-size: 1.0625rem;
+  letter-spacing: -0.01em; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis;
+}
+.site-logo-sub {
+  font-family: var(--font-sans); font-weight: 500; font-size: 0.6875rem;
+  letter-spacing: 0.01em; color: var(--ink-3);
+  overflow: hidden; text-overflow: ellipsis;
 }
 .site-nav {
   display: flex; align-items: stretch; gap: 0;
@@ -241,14 +258,32 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 #dys-font-btn { height: 40px; font-size: 0.8125rem !important; }
 #dys-font-btn:hover { border-color: var(--ink); }
 
+/* ImpactMojo link, same square control as the theme toggle. */
+.header-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; flex: none;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--hair-strong); border-radius: 0;
+}
+.header-btn:hover { border-color: var(--ink); }
+.header-btn svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
 @media (max-width: 899px) {
   .eco-nav { display: none; }
 }
 @media (max-width: 599px) {
   :root { --gutter: 16px; --header-h: 52px; }
   .header-inner { gap: 6px; }
-  .site-logo { font-size: 1rem; gap: 7px; }
-  .site-logo-mark { width: 10px; height: 17px; border-left-width: 4px; }
+  .site-logo { gap: 8px; }
+  .site-logo-mark { width: 30px; height: 30px; }
+  .site-logo-mark svg { width: 17px; height: 17px; }
+  .site-logo-title { font-size: 1rem; }
+  .site-logo-sub { display: none; }
+  .header-btn { display: none; }
   .nav-link { padding: 0 7px; font-size: 0.8125rem; }
   .theme-toggle { width: 40px; padding: 0; }
   .theme-toggle-label { display: none; }
@@ -261,7 +296,8 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 }
 @media (max-width: 359px) {
   :root { --gutter: 12px; }
-  .site-logo { font-size: 0.9375rem; }
+  .site-logo-title { font-size: 0.9375rem; }
+  .site-logo-mark { width: 28px; height: 28px; }
 }
 
 /* ---------- Index: masthead ---------- */
@@ -537,6 +573,45 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 
 /* ---------- Index: the list of studies ---------- */
 
+/* ---------- Index: featured spotlight ---------- */
+
+.featured-spotlight {
+  padding: 22px 0 26px;
+  border-top: 2px solid var(--ink);
+}
+.featured-spotlight[hidden] { display: none; }
+.spotlight-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+}
+.spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
+.spotlight-title {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 2rem; line-height: 1.12; letter-spacing: -0.015em; font-weight: 700;
+}
+.spotlight-title a { color: var(--ink); text-decoration: none; }
+.spotlight-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.spotlight-title a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.spotlight-summary {
+  margin-top: 10px; max-width: 64ch;
+  font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2);
+}
+.featured-spotlight .card-footer-meta { margin-top: 12px; }
+.spotlight-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px;
+  font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+  color: var(--on-fill); background: var(--fill);
+  padding: 9px 16px; text-decoration: none;
+}
+.spotlight-cta:hover { background: var(--ink); }
+.spotlight-cta svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
 .card-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   column-gap: 48px;
@@ -710,6 +785,11 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
   .case-card { padding: 12px 0 16px; }
   .card-title { font-size: 1.25rem; }
   .card-summary { -webkit-line-clamp: 2; line-clamp: 2; margin-top: 8px; margin-bottom: 10px; font-size: 0.9375rem; }
+
+  .featured-spotlight { padding: 16px 0 18px; }
+  .spotlight-title { font-size: 1.5rem; }
+  .spotlight-summary { margin-top: 8px; font-size: 0.9375rem; }
+  .spotlight-cta { margin-top: 12px; }
 
   .insight-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .insight-tile + .insight-tile { border-left: 0; padding-left: 0; }
@@ -1056,7 +1136,7 @@ html:not([data-theme-mode])    .tl-system { display: inline; }
 }
 
 @media print {
-  .site-header, .filter-sidebar, .results-bar, .search-row, .welcome-banner, .scroll-top, .toast,
+  .site-header, .filter-sidebar, .results-bar, .search-row, .welcome-banner, .featured-spotlight, .scroll-top, .toast,
   .study-actions, .cornell-notes, .litmap-canvas, .study-nav, .back-to-library, .imx-footer, .reading-progress { display: none !important; }
   body { background: #fff; color: #000; }
   .study-layout, .index-layout { display: block; }
