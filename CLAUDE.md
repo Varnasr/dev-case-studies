@@ -4,7 +4,7 @@ Shared engineering standard: @.claude/engineering-standards.md. It applies to al
 
 Research library of 208 cited development case studies from across the Global
 South. Static HTML, no framework, one generator script. Deployed to GitHub
-Pages under `/dev-case-studies/`.
+Pages at casestudies.impactmojo.in (the `CNAME` file), served at the root.
 
 ## Commands
 
@@ -204,11 +204,11 @@ any page.
 ## Watch out for
 
 - **The sitemap uses query strings.** Every study is
-  `/dev-case-studies/study.html?slug=<slug>`, rendered client side from
+  `/study.html?slug=<slug>`, rendered client side from
   `data/studies/<slug>.json`. A script comparing sitemap paths against files on
   disk will report all 204 as missing pages; compare slugs.
-- **The GitHub Pages path prefix is in the sitemap** and not in the repository
-  layout, for the same reason.
+- **The site is served at the root of casestudies.impactmojo.in** (the `CNAME` file),
+  so sitemap paths carry no repository prefix.
 - **Counts stated in prose**: `README.md` says 208 case studies, which is
   correct today. Nothing checks it.
 

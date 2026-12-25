@@ -1131,7 +1131,7 @@
       // A citation for this page, built from the study's own metadata so it is
       // accurate by construction. The library is cited as the authored dataset
       // (see README); the access date is today.
-      const citeUrl = `https://varnasr.github.io/dev-case-studies/study.html?slug=${encodeURIComponent(study.slug)}`;
+      const citeUrl = `https://casestudies.impactmojo.in/study.html?slug=${encodeURIComponent(study.slug)}`;
       const citeAccessed = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       const citeApa = `Sri Raman, V. (2025). ${study.title}. Dev Case Studies. Retrieved ${citeAccessed}, from ${citeUrl}`;
       const citeChicago = `Sri Raman, Varna. "${study.title}." Dev Case Studies. Accessed ${citeAccessed}. ${citeUrl}.`;
