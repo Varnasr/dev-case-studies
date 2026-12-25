@@ -221,3 +221,19 @@ result they could neither act on nor be blocked by, and it shared a run with
 the data validation, where a job cancelled by its own timeout cancels the whole
 run and would have taken the validation down with it. On the daily schedule it
 fails, because external link rot needs no commit to happen.
+
+## One row, one footer and full width across the ImpactMojo sites (25 December 2026)
+
+The ten sites listed on impactmojo.in/live-projects.html share the ImpactMojo
+bar, the row under it (mark, name, this site's pages) and the footer, at the
+owner's request. The row and footer rules are `.sr-row` and `.sr-foot`, from
+`css/site-row.css` in the ImpactMojo repository, which `sync-guest-chrome.py`
+adds to the end of the copied `site-chrome.css`. Change them there.
+- This site had no ImpactMojo bar until this day. `site-chrome/` is a copy: edit the originals in the ImpactMojo repository, run `python3 scripts/sync-guest-chrome.py` there and commit the result here. The bar owns the theme (`imx_theme`) and the reading font, so `initTheme()`'s button and `js/dyslexia-font.js` are no longer on the pages. The header sections above describe what was there before.
+- Everything runs the width of the window with `--im-edge` at each side, so the
+  bar, the row, the page and the footer line up. Do not bring back a centred
+  container. Introductions and notes stop at 72rem.
+- The device, light and dark buttons are always visible in the bar, except
+  under 380px where one button steps through them. The bar's menu folds at 1220px.
+- The list of sister sites in the footer is filled by the bar's script into
+  `[data-im-family]`; without JavaScript it is one link to the list.

@@ -278,7 +278,7 @@
     if (!content) return [];
     const findings = [];
     const match = content.match(/## (?:Results & Evidence|Results|Evidence|Impact|Outcomes)\s*\n([\s\S]*?)(?=\n## |$)/i);
-    const text = match ? match[1] : content;
+    const text = (match ? match[1] : content).replace(/^\s*-{3,}\s*$/gm, '');
     const sentences = text.split(/([.!?])\s+(?=[A-Z"'\u201C])/).reduce(function(acc, part, i, arr) {
       if (i % 2 === 0) acc.push(part + (arr[i + 1] || ''));
       return acc;
