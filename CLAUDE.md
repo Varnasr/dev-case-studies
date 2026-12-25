@@ -173,6 +173,34 @@ text contrast was 5.97:1 in the light theme (the search placeholder) and 7.15:1
 in the dark theme (the Social Protection label). The check script was kept in
 the session scratchpad and is not in the repository.
 
+## The header and the featured study, December 2026
+
+The owner liked the ImpactLex header, so the header on all three pages was
+brought closer to it. The wordmark is now a filled logo tile (`--fill` with the
+book mark in `--on-fill`) and a two-line brand: the title and a
+"Cited development case studies" subtitle (`.site-logo-title`,
+`.site-logo-sub`). An ImpactMojo link (`.header-btn`) sits beside the theme
+control as the same 40px square button. The three-state theme toggle
+(device, light, dark) is kept, not ImpactLex's two-state one, so the redesign's
+fix is not undone. Below 600px the subtitle and the ImpactMojo button are
+hidden to keep the bar compact; the logo tile and title stay. The three page
+headers are identical but for the `aria-current` nav marker.
+
+The index default view now opens with a featured study and a shuffled grid.
+`shuffleArray()` gives `shuffledStudies` a fresh order on every page load, so a
+visitor is greeted differently each refresh. `isDefaultView()` gates both the
+spotlight and the shuffle: with any search, research question, filter,
+saved-only or non-default sort, the grid returns to the ordered master list and
+the spotlight (`#featured-spotlight`) is hidden. The featured study is
+`shuffledStudies[0]`, lifted out of the grid so it is not shown twice, and the
+default-view count reads "N case studies" rather than "N of N". The spotlight
+reuses the card fields through `renderSpotlight()` and `evidenceSignal()`, and
+its save button shares the card bookmark handler, delegated on the spotlight as
+well as the grid. Measured at 390x844: search sits on the first screen (213px),
+the featured study leads at 359px with its title at 440px, the first grid card
+at 790px. axe-core 4.10 at 390 and 1280 in both themes reported no violations on
+any page.
+
 ## Watch out for
 
 - **The sitemap uses query strings.** Every study is

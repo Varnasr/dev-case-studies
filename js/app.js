@@ -48,6 +48,7 @@
     trash: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
     list: '<svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    arrowRight: '<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
   };
 
   function icon(name, cls) {
@@ -389,6 +390,7 @@
 
   function initIndexPage() {
     let allStudies = [];
+    let shuffledStudies = [];   // allStudies in a per-page-load random order
     let activeRegions = new Set();
     let activeTopics = new Set();
     let activeDecades = new Set();
@@ -425,6 +427,7 @@
     const activeFiltersEl = document.getElementById('active-filters');
     const resultsCountEl = document.getElementById('results-count');
     const cardGrid = document.getElementById('card-grid');
+    const spotlightEl = document.getElementById('featured-spotlight');
     const sortSelect = document.getElementById('sort-select');
     const viewGrid = document.getElementById('view-grid');
     const viewList = document.getElementById('view-list');
@@ -492,6 +495,10 @@
       .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then(function(data) {
         allStudies = data;
+        // A fresh random order on every page load. The landing view reads from
+        // this, so the library greets a visitor differently each refresh. Any
+        // search, filter or sort leaves it and uses the ordered master list.
+        shuffledStudies = shuffleArray(allStudies.slice());
         try {
           // Keep header/welcome counts in sync with the data (never hard-coded)
           var setText = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
@@ -725,8 +732,8 @@
       if (savedCountEl) { savedCountEl.textContent = n; savedCountEl.classList.toggle('visible', n > 0); }
     }
 
-    // Delegate bookmark toggles on cards
-    cardGrid.addEventListener('click', e => {
+    // Delegate bookmark toggles on cards and the featured spotlight.
+    function onBookmarkClick(e) {
       const btn = e.target.closest('.card-bookmark');
       if (!btn) return;
       e.preventDefault();
@@ -738,7 +745,9 @@
       btn.innerHTML = icon(nowSaved ? 'bookmarkFill' : 'bookmark');
       showToast(nowSaved ? 'Saved to your library' : 'Removed from saved');
       if (savedOnly) renderCards();
-    });
+    }
+    cardGrid.addEventListener('click', onBookmarkClick);
+    spotlightEl?.addEventListener('click', onBookmarkClick);
 
     btnSaved?.addEventListener('click', () => {
       savedOnly = !savedOnly;
@@ -788,8 +797,68 @@
       setUrlParams(p);
     }
 
+    // Fisher-Yates shuffle, in place; returns the same array.
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+
+    // The default landing view: nothing searched, filtered, saved or sorted.
+    // The spotlight and the shuffled order appear only here.
+    function isDefaultView() {
+      return !searchQuery &&
+        !(rqQuery && rqQuery.length >= 3) &&
+        activeRegions.size === 0 && activeTopics.size === 0 &&
+        activeDecades.size === 0 && activeEvidence.size === 0 &&
+        !savedOnly && sortMode === 'default';
+    }
+
+    // The evidence tier shown on a card or the spotlight, by study design.
+    function evidenceSignal(study) {
+      const TIER = {
+        strong: ['Strong evidence', 'Cites experimental or quasi-experimental work and a systematic review'],
+        moderate: ['Moderate evidence', study.citesReview ? 'Cites a systematic review or meta-analysis' : 'Cites experimental or quasi-experimental work'],
+        emerging: ['Emerging evidence', 'Cites neither experimental work nor a systematic review'],
+      };
+      return TIER[study.evidence] || ['', ''];
+    }
+
+    // The featured study, built from the same fields as a card.
+    function renderSpotlight(study) {
+      const topicClass = topicToClass(study.topic);
+      const summary = study.summary ? escapeHtml(study.summary) : 'Evidence-based analysis and lessons from this development case study.';
+      const readTime = formatReadTime(study.readingMinutes);
+      const refs = Number(study.refs) || 0;
+      const saved = isBookmarked(study.slug);
+      const [signal, signalTitle] = evidenceSignal(study);
+      const href = `./study.html?slug=${encodeURIComponent(study.slug)}`;
+      return `
+        <p class="spotlight-eyebrow">Featured study</p>
+        <div class="spotlight-top">
+          <span class="card-topic ${topicClass}">${escapeHtml(study.topic)}</span>
+          <button type="button" class="card-bookmark${saved ? ' saved' : ''}" data-slug="${escapeHtml(study.slug)}" aria-pressed="${saved}" aria-label="Save study: ${escapeHtml(study.title)}" title="${saved ? 'Saved. Click to remove' : 'Save for later'}">${icon(saved ? 'bookmarkFill' : 'bookmark')}</button>
+        </div>
+        <h2 class="spotlight-title"><a href="${href}">${escapeHtml(study.title)}</a></h2>
+        <p class="card-facts">
+          <span class="card-country">${escapeHtml(study.country)}</span>
+          <span class="card-year">${escapeHtml(study.year)}</span>
+          <span class="card-region">${escapeHtml(study.region)}</span>
+        </p>
+        <p class="spotlight-summary">${summary}</p>
+        <p class="card-footer-meta">
+          ${signal ? `<span class="card-signal tier-${escapeHtml(study.evidence)}" title="${escapeHtml(signalTitle)}">${signal}</span>` : ''}
+          ${refs ? `<span class="card-refs">${refs} sources</span>` : ''}
+          ${readTime ? `<span class="card-readtime">${readTime}</span>` : ''}
+        </p>
+        <a class="spotlight-cta" href="${href}">Read study ${icon('arrowRight')}</a>`;
+    }
+
     // --- Filter + Sort ---
     function getFilteredStudies() {
+      if (isDefaultView()) return shuffledStudies.slice();
       let filtered = allStudies.slice();
 
       // Saved-only
@@ -848,8 +917,27 @@
     // --- Render Cards ---
     function renderCards() {
       const filtered = getFilteredStudies();
+      const defaultView = isDefaultView();
+      let gridList = filtered;
+
+      // Featured spotlight, in the default landing view only. The featured
+      // study is lifted out of the grid so it is not shown twice.
+      if (spotlightEl) {
+        if (defaultView && filtered.length) {
+          const featured = shuffledStudies[0];
+          spotlightEl.innerHTML = renderSpotlight(featured);
+          spotlightEl.hidden = false;
+          gridList = filtered.filter(s => s.slug !== featured.slug);
+        } else {
+          spotlightEl.hidden = true;
+          spotlightEl.innerHTML = '';
+        }
+      }
+
       if (resultsCountEl) {
-        resultsCountEl.innerHTML = `<strong>${filtered.length}</strong> of <strong>${allStudies.length}</strong> case studies`;
+        resultsCountEl.innerHTML = defaultView
+          ? `<strong>${allStudies.length}</strong> case studies`
+          : `<strong>${filtered.length}</strong> of <strong>${allStudies.length}</strong> case studies`;
       }
 
       if (filtered.length === 0) {
@@ -857,7 +945,7 @@
         return;
       }
 
-      cardGrid.innerHTML = filtered.map((study, idx) => {
+      cardGrid.innerHTML = gridList.map((study, idx) => {
         const topicClass = topicToClass(study.topic);
         const summary = study.summary ? escapeHtml(study.summary) : 'Evidence-based analysis and lessons from this development case study.';
         const saved = isBookmarked(study.slug);
@@ -868,12 +956,7 @@
            (evidenceTier() in scripts/build.mjs), so it says what kind of
            evidence a study draws on, not how good it is. */
         const refs = Number(study.refs) || 0;
-        const TIER = {
-          strong: ['Strong evidence', 'Cites experimental or quasi-experimental work and a systematic review'],
-          moderate: ['Moderate evidence', study.citesReview ? 'Cites a systematic review or meta-analysis' : 'Cites experimental or quasi-experimental work'],
-          emerging: ['Emerging evidence', 'Cites neither experimental work nor a systematic review'],
-        };
-        const [signal, signalTitle] = TIER[study.evidence] || ['', ''];
+        const [signal, signalTitle] = evidenceSignal(study);
 
         const href = `./study.html?slug=${encodeURIComponent(study.slug)}`;
         return `
