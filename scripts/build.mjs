@@ -26,7 +26,7 @@ import { dirname, join, basename } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const STUDIES_DIR = join(ROOT, 'data', 'studies');
-const SITE_URL = (process.env.SITE_URL || 'https://varnasr.github.io/dev-case-studies').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://casestudies.impactmojo.in').replace(/\/$/, '');
 
 const CHECK_ONLY = process.argv.includes('--check');
 const REQUIRED_FIELDS = ['id', 'slug', 'title', 'country', 'region', 'topic', 'year', 'summary', 'content'];

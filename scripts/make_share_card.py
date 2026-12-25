@@ -23,7 +23,7 @@ TITLE = 'Dev Case Studies'
 SUBTITLE = None        # optional second line under the title, or None
 LINE = '208 cited development case studies from 117 countries.'
 LABEL = 'A cited library of development case studies'              # small label, top left
-ADDRESS = 'varnasr.github.io/dev-case-studies/'
+ADDRESS = 'casestudies.impactmojo.in/'
 BAND = '#0f6e56'                # colour of the bottom band
 
 BLACK, WHITE, SAFFRON, ASH = "#0d0d0f", "#f6f2ea", "#f2a541", "#d8d3c8"
